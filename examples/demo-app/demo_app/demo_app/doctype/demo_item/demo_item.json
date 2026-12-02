@@ -1,0 +1,10 @@
+{
+ "doctype": "DocType",
+ "name": "Demo Item",
+ "module": "Demo App",
+ "autoname": "naming_series:",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "fields": [{"fieldname": "title", "fieldtype": "Data", "label": "Title"}],
+ "permissions": [{"role": "System Manager", "read": 1, "write": 1}]
+}

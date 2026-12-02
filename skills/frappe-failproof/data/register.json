@@ -1,0 +1,532 @@
+{
+ "failure_points": [
+  {
+   "id": "F01",
+   "area": "Database",
+   "title": "Disk, inode or tmpdir full",
+   "signal": "MariaDB error 1004 or 1114 (errno 28), stalls, crash, failed recovery",
+   "design": "Separate volumes for datadir, tmpdir, binlogs and backups; binlog expiry set explicitly; archive then purge logs; size tmp for the largest report; plan free space of at least the largest table for ALTER",
+   "detect": "Alarms at 80 percent for disk and inodes; System Health Report db_storage_usage, binary_logging, backups_size",
+   "evidence": "V,D",
+   "affects": "database, backups"
+  },
+  {
+   "id": "F02",
+   "area": "Database",
+   "title": "Open-file limit with many tenants or tables",
+   "signal": "Error 1004 with errno 24, 'too many open files', slow start",
+   "design": "Size open_files_limit, table_open_cache, table_definition_cache, innodb_open_files and the process or container nofile for sites x tables; official compose sets none of them; cap sites per DB server",
+   "detect": "Open_files vs open_files_limit; /proc/<pid>/limits",
+   "evidence": "V,G",
+   "affects": "database, multi-tenant hosting"
+  },
+  {
+   "id": "F03",
+   "area": "Database",
+   "title": "Too many connections (1040)",
+   "signal": "Intermittent delays or errors during list and count calls",
+   "design": "Budget connections: gunicorn workers x threads + RQ workers + scheduler + realtime per site; set max_connections and wait_timeout from the budget; cap worker counts; separate heavy tenants",
+   "detect": "Max_used_connections; connection errors in Error Log",
+   "evidence": "D,F",
+   "affects": "app tier, database"
+  },
+  {
+   "id": "F04",
+   "area": "Database",
+   "title": "Lock wait timeout (1205), deadlock (1213), snapshot-isolation conflict (1020)",
+   "signal": "Save, submit or rename fails after waiting; background job retried",
+   "design": "Keep transactions short; avoid hot rows (counters, Single documents, naming series) in high-write paths; consistent lock order; chunk imports; set --innodb-snapshot-isolation=OFF as the official compose does; make background jobs idempotent (they are retried)",
+   "detect": "Latest deadlock in InnoDB status; frequency of 1020 in logs",
+   "evidence": "D,F",
+   "affects": "results entry, imports"
+  },
+  {
+   "id": "F05",
+   "area": "Database",
+   "title": "Server has gone away / packet too large",
+   "signal": "2006 or 2013 on large saves or long idle workers",
+   "design": "Keep large blobs out of the database (S3 for files); set max_allowed_packet and wait_timeout consciously; reconnect-safe jobs",
+   "detect": "Error Log",
+   "evidence": "D",
+   "affects": "files, long jobs"
+  },
+  {
+   "id": "F06",
+   "area": "Database",
+   "title": "Too many writes in one transaction",
+   "signal": "Action fails and is reverted with 'Too many changes to database in single action'",
+   "design": "Frappe aborts a transaction after 200,000 writes (config max_writes_per_transaction); design bulk operations (worksheet with many results, mass import) as chunked background jobs with commits between chunks",
+   "detect": "TooManyWritesError in Error Log",
+   "evidence": "V",
+   "affects": "worksheets, imports"
+  },
+  {
+   "id": "F07",
+   "area": "Database",
+   "title": "Slow or unbounded queries",
+   "signal": "504 or 502 on lists and reports, QueryTimeoutError",
+   "design": "Mandatory filters and pagination on large DocTypes; indexes designed with the query (EXPLAIN first); heavy reports as Prepared Reports; analytics off the primary (Insights/DuckDB or a replica); enable the statement timeout (enable_db_statement_timeout, max_statement_time)",
+   "detect": "Slow query log; QueryTimeoutError",
+   "evidence": "V,F",
+   "affects": "reports, dashboards"
+  },
+  {
+   "id": "F08",
+   "area": "Database",
+   "title": "Table bloat (Version, Error Log, Activity Log, Email Queue, Communication)",
+   "signal": "Slow saves and lists, growing disk; reports of millions of Version rows",
+   "design": "Retention policy per log DocType; export to the log archive BEFORE clearing (Activity Log defaults to 90 days); never delete audit history without an archive; diagnose with the slow query log before adding indexes",
+   "detect": "top_db_tables in System Health Report",
+   "evidence": "V,F",
+   "affects": "audit trail, performance"
+  },
+  {
+   "id": "F09",
+   "area": "Database",
+   "title": "ALTER TABLE or migrate on large tables",
+   "signal": "Long locks, disk spike, failed or half-finished migrate",
+   "design": "Additive schema changes only; run migrate off-hours; rehearse on a production-size copy; backup first; idempotent patches; keep an expand-then-contract habit",
+   "detect": "migrate duration in staging",
+   "evidence": "V,G",
+   "affects": "releases"
+  },
+  {
+   "id": "F10",
+   "area": "Database",
+   "title": "InnoDB row-size and index limits",
+   "signal": "Error creating or altering a DocType with many fields",
+   "design": "Prefer child tables and Long Text over very wide parents; keep DocTypes narrow; test DocType creation on the target MariaDB version",
+   "detect": "DocType save errors in staging",
+   "evidence": "G",
+   "affects": "DocType design"
+  },
+  {
+   "id": "F11",
+   "area": "Database",
+   "title": "Single database node is a single point of failure",
+   "signal": "Whole system down on host or volume failure",
+   "design": "Define RPO and RTO; backups plus binlog point-in-time recovery; tested restores; consider a replica for reads and failover; spread tenants over several DB servers",
+   "detect": "Restore drill result; replication lag",
+   "evidence": "G",
+   "affects": "availability"
+  },
+  {
+   "id": "F12",
+   "area": "Database",
+   "title": "MariaDB version drift",
+   "signal": "Behaviour changes after upgrade (v16 needs 11.8; snapshot isolation default changed)",
+   "design": "Pin the MariaDB version in IaC; run mariadb-upgrade; rehearse upgrades; keep my.cnf under version control",
+   "detect": "Version check in System Health Report",
+   "evidence": "V,D",
+   "affects": "operations"
+  },
+  {
+   "id": "F13",
+   "area": "Application",
+   "title": "Scheduler inactive or stuck",
+   "signal": "Scheduled jobs, emails, escalations and archives silently stop",
+   "design": "Run a heartbeat job that writes a timestamp and alert when it is old; do not depend on the scheduler alone for critical duties (use a CronJob or external check); start Redis before workers",
+   "detect": "bench doctor, show-pending-jobs; System Health Report scheduler_status and failing_scheduled_jobs",
+   "evidence": "D,F",
+   "affects": "SLA, archive, notifications"
+  },
+  {
+   "id": "F14",
+   "area": "Application",
+   "title": "Queue overload and job timeouts",
+   "signal": "enqueue raises QueueOverloaded at 500 pending jobs (max_queued_jobs); jobs killed at the queue timeout (default 300 s)",
+   "design": "Never enqueue one job per row; batch; use separate queues (short, default, long) with explicit timeouts; backpressure on producers; jobs idempotent and resumable",
+   "detect": "Queue length per queue; System Health Report queue_status",
+   "evidence": "V,D",
+   "affects": "imports, notifications"
+  },
+  {
+   "id": "F15",
+   "area": "Application",
+   "title": "Redis loss or eviction",
+   "signal": "Queued jobs vanish, cache misses, realtime gaps",
+   "design": "Treat Redis queue data as volatile: persist progress in the database and add a reconciliation job that re-enqueues unprocessed rows; separate cache and queue instances in production; no eviction on the queue; AOF on",
+   "detect": "Redis memory and evictions",
+   "evidence": "G,D",
+   "affects": "all background work"
+  },
+  {
+   "id": "F16",
+   "area": "Application",
+   "title": "Gunicorn timeouts, 502 and 504",
+   "signal": "Long requests killed; users see gateway errors",
+   "design": "Official defaults are 2 workers, 4 threads, 120 s timeout; keep requests short, move PDF, import and report work to background jobs; size workers to CPU and memory; recycle workers",
+   "detect": "Gateway error rate; request latency",
+   "evidence": "V",
+   "affects": "web tier"
+  },
+  {
+   "id": "F17",
+   "area": "Application",
+   "title": "Concurrent editing of the same record",
+   "signal": "TimestampMismatchError 'document has been modified'; lost updates",
+   "design": "Result and approval screens: optimistic concurrency with a clear message; document locks for long edits (expire after 3 hours); avoid two analysts on one result row; do not auto-merge results",
+   "detect": "TimestampMismatchError rate",
+   "evidence": "V",
+   "affects": "results, approvals"
+  },
+  {
+   "id": "F18",
+   "area": "Application",
+   "title": "Naming collisions and hot counters",
+   "signal": "Duplicate-name errors; contention on the series counter at high write rates",
+   "design": "UUID or hash names for high-volume DocTypes (results, log rows); human-facing IDs through format or series on a few DocTypes only; stable IDs across sites",
+   "detect": "Duplicate-entry errors",
+   "evidence": "V,G",
+   "affects": "samples, results, sync"
+  },
+  {
+   "id": "F19",
+   "area": "Application",
+   "title": "Abuse and floods on public endpoints",
+   "signal": "Public web form or guest API overwhelms the site",
+   "design": "Enable the rate limiter (rate_limit limit and window); separate ingress limits for guest paths; validation and size limits; captcha or proof-of-work if abused",
+   "detect": "Rate-limit hits; Web Form submission volume",
+   "evidence": "V",
+   "affects": "request intake"
+  },
+  {
+   "id": "F20",
+   "area": "Application",
+   "title": "Realtime server or websocket path down",
+   "signal": "No live updates, stale lists",
+   "design": "v16 realtime is a separate Python Socket.IO process: monitor and proxy it; never use realtime as the only delivery of a critical notification (persist in Notification Log and email too)",
+   "detect": "socketio_ping_check in System Health Report",
+   "evidence": "V",
+   "affects": "notifications, UI"
+  },
+  {
+   "id": "F21",
+   "area": "Application",
+   "title": "Email queue stuck or rejected",
+   "signal": "Approvals and alerts not delivered",
+   "design": "Two channels for critical alerts; monitor failed and pending counts; SPF/DKIM; provider rate limits; Email Queue is cleared after 30 days so archive if needed",
+   "detect": "failed_emails, pending_emails",
+   "evidence": "V,G",
+   "affects": "approvals, escalation"
+  },
+  {
+   "id": "F22",
+   "area": "Application",
+   "title": "PDF generation load (Chromium)",
+   "signal": "Memory spikes, timeouts on certificates and large reports",
+   "design": "Generate PDFs in background with limited concurrency; cache issued certificates as Files; test fonts and layout; set container memory limits with headroom",
+   "detect": "Worker OOM kills; PDF duration",
+   "evidence": "V,G",
+   "affects": "certificates"
+  },
+  {
+   "id": "F23",
+   "area": "Application",
+   "title": "File storage failures",
+   "signal": "Upload succeeds but S3 copy fails, or local disk fills",
+   "design": "Upload with retry job, keep the local copy until the object is verified; store both URLs; alarms on pending uploads; nginx and Frappe upload limits aligned",
+   "detect": "Count of files without s3_key; S3 errors",
+   "evidence": "G",
+   "affects": "files"
+  },
+  {
+   "id": "F24",
+   "area": "Application",
+   "title": "Clock and timezone errors",
+   "signal": "Wrong timestamps, disputed audit entries, wrong SLA times",
+   "design": "NTP on every host; store UTC where you control the schema; datetimes in Frappe live in the system timezone, so fix the system timezone and never change it; per-region rules in a Lab Region master",
+   "detect": "Clock drift alarms",
+   "evidence": "G",
+   "affects": "audit, SLA"
+  },
+  {
+   "id": "F25",
+   "area": "Application",
+   "title": "Failed or partial migrate",
+   "signal": "Site in a half-migrated state after an upgrade",
+   "design": "Backup first; maintenance mode; migrate on staging with a copy of production data; idempotent patches; document rollback = restore; v16 hooks cannot commit, so test patches under that rule",
+   "detect": "migrate exit status per site",
+   "evidence": "V,G",
+   "affects": "releases"
+  },
+  {
+   "id": "F26",
+   "area": "Application",
+   "title": "Noisy neighbour in a shared multi-tenant server",
+   "signal": "One company's import or report slows everyone",
+   "design": "Per-tenant rate limits and queue separation; dedicated worker pools; move large tenants to their own bench or DB; capacity tests with the largest tenant",
+   "detect": "Per-site query and job metrics",
+   "evidence": "G",
+   "affects": "multi-tenant hosting"
+  },
+  {
+   "id": "F27",
+   "area": "Application",
+   "title": "Lost encryption key or site config",
+   "signal": "Encrypted Password fields unreadable after restore",
+   "design": "Back up site_config (encryption_key) separately from the database and test a restore that includes it",
+   "detect": "Restore drill",
+   "evidence": "G",
+   "affects": "backups"
+  },
+  {
+   "id": "F28",
+   "area": "Infrastructure",
+   "title": "Untested backups and restores",
+   "signal": "Backups exist but cannot be restored; backups share the failing disk",
+   "design": "Offsite copies (S3 with Object Lock), separate failure domain, quarterly restore drill that includes files, config and key; log archive verified by checksum",
+   "detect": "Restore drill log; archive verification",
+   "evidence": "G",
+   "affects": "disaster recovery"
+  },
+  {
+   "id": "F29",
+   "area": "Infrastructure",
+   "title": "Retired or archived dependencies",
+   "signal": "Security fixes stop; images disappear",
+   "design": "ingress-nginx retired March 2026 and the MinIO community edition is archived: choose maintained alternatives (Gateway API, SeaweedFS/Garage or cloud S3); track dependency status quarterly",
+   "detect": "Dependency review",
+   "evidence": "D",
+   "affects": "infrastructure choices"
+  },
+  {
+   "id": "F30",
+   "area": "Infrastructure",
+   "title": "Certificate, DNS and secret expiry",
+   "signal": "Sudden outage or failed integrations",
+   "design": "Automated renewal (ACME), expiry alerts at 30 and 7 days, secrets rotation calendar, secrets in a vault or sealed files",
+   "detect": "Expiry monitor",
+   "evidence": "G",
+   "affects": "access, integrations"
+  },
+  {
+   "id": "F31",
+   "area": "Infrastructure",
+   "title": "Cloud storage performance limits",
+   "signal": "Burst credits exhausted or IOPS ceiling reached",
+   "design": "Provision gp3 with explicit IOPS and throughput or equivalent; watch queue depth; avoid network filesystems for the datadir",
+   "detect": "EBS metrics",
+   "evidence": "G",
+   "affects": "database"
+  },
+  {
+   "id": "F32",
+   "area": "Infrastructure",
+   "title": "Region or provider outage",
+   "signal": "No access to the system",
+   "design": "State RPO and RTO; replicate backups to a second region; documented manual procedures for labs to continue on paper and back-enter with traceability",
+   "detect": "DR exercise",
+   "evidence": "G",
+   "affects": "availability"
+  },
+  {
+   "id": "F33",
+   "area": "Domain (laboratory)",
+   "title": "Audit trail disabled, editable, unreviewed or short-lived",
+   "signal": "Inspection findings; missing history",
+   "design": "track_changes on every DocType that holds regulated records; restrict who can change DocType settings and alert on changes to tracking; immutable archive in S3 Object Lock; periodic audit-trail review as a recorded task; retention at least as long as the records; never delete, cancel and amend",
+   "detect": "Audit-trail review records; alert on tracking change",
+   "evidence": "F,G,V",
+   "affects": "audit, compliance"
+  },
+  {
+   "id": "F34",
+   "area": "Domain (laboratory)",
+   "title": "Shared credentials and weak attribution",
+   "signal": "Cannot say who changed a result",
+   "design": "Unique named accounts, SSO and 2FA, no shared logins, session limits; service accounts only for integrations with narrow roles",
+   "detect": "Login anomaly review",
+   "evidence": "F",
+   "affects": "access"
+  },
+  {
+   "id": "F35",
+   "area": "Domain (laboratory)",
+   "title": "Retrospective or manual transcription errors",
+   "signal": "Wrong results, back-dated entries",
+   "design": "Capture directly from instruments where possible; entry date and time recorded by the system; late entry needs a reason and approval; locked fields after review",
+   "detect": "Late-entry report",
+   "evidence": "F",
+   "affects": "results"
+  },
+  {
+   "id": "F36",
+   "area": "Domain (laboratory)",
+   "title": "Method, specification or limit changes alter old results",
+   "signal": "Past results re-evaluate against new limits",
+   "design": "Version methods and specifications; snapshot the specification and units on each result when it is created; calculations pinned to a method version; tests for every calculation",
+   "detect": "Regression tests per release",
+   "evidence": "G",
+   "affects": "results, catalogue"
+  },
+  {
+   "id": "F37",
+   "area": "Domain (laboratory)",
+   "title": "Sample identity and chain-of-custody mix-ups",
+   "signal": "Wrong sample linked to a result or certificate",
+   "design": "Unique non-reused IDs, barcode with check digit, scan-to-confirm at each movement, movement log immutable, duplicate-label guards",
+   "detect": "Orphan and duplicate checks",
+   "evidence": "G",
+   "affects": "samples"
+  },
+  {
+   "id": "F38",
+   "area": "Domain (laboratory)",
+   "title": "Approvals stuck or bypassed",
+   "signal": "Samples wait for an absent approver; self-approval",
+   "design": "SLA with escalation; delegate or backup approver; Workflow transitions without self-approval; reports of items older than SLA",
+   "detect": "Overdue approvals report",
+   "evidence": "V,G",
+   "affects": "approvals"
+  },
+  {
+   "id": "F39",
+   "area": "Domain (laboratory)",
+   "title": "Instrument integration duplicates, bursts and bad files",
+   "signal": "Duplicate results, flood, corrupt data",
+   "design": "Idempotency key per instrument result; quarantine area for unparseable files; throttling; reconciliation of counts with the instrument",
+   "detect": "Import reject counts",
+   "evidence": "G",
+   "affects": "instruments"
+  },
+  {
+   "id": "F40",
+   "area": "Domain (laboratory)",
+   "title": "Unvalidated changes reach production",
+   "signal": "Compliance gap after a release",
+   "design": "Risk-based validation (IQ/OQ/PQ), change control record per release, version pinning of Frappe and apps, staging identical to production, regression tests, signed release notes",
+   "detect": "Release checklist completed",
+   "evidence": "F,G",
+   "affects": "releases"
+  },
+  {
+   "id": "F41",
+   "area": "Application",
+   "title": "HTTP calls without a timeout",
+   "signal": "A worker or gunicorn thread hangs on a slow external API; 502/504 and stuck jobs",
+   "design": "Always pass timeout= to requests/urlopen; call integrations from background jobs with retries, backoff and a circuit breaker; wrap in one helper that sets a default",
+   "detect": "Scan rule R01; stuck RQ jobs; request latency",
+   "evidence": "S,G",
+   "affects": "integrations, instruments"
+  },
+  {
+   "id": "F42",
+   "area": "Application",
+   "title": "Document-event hooks that commit (breaks on v16)",
+   "signal": "Handler raises or loses atomicity after upgrading to v16, which forbids commits in doc hooks",
+   "design": "No frappe.db.commit() in doc_events handlers; move follow-up work to enqueue(enqueue_after_commit=True) or a background job; test every handler on v16",
+   "detect": "Scan rule R02; failing hooks after upgrade in staging",
+   "evidence": "V,S",
+   "affects": "releases, upgrades"
+  },
+  {
+   "id": "F43",
+   "area": "Database",
+   "title": "Unbounded get_all on growing tables",
+   "signal": "Memory spikes and slow requests as tables grow; 504 on reports",
+   "design": "Always pass a limit or paginate; aggregate in SQL; use pluck and keyset pagination; review every unbounded get_all on tables expected to pass about 10,000 rows",
+   "detect": "Scan rule R03; slow query log; process memory",
+   "evidence": "S,G",
+   "affects": "reports, dashboards"
+  },
+  {
+   "id": "F44",
+   "area": "Application",
+   "title": "Silent exception swallowing",
+   "signal": "Failures are invisible; inconsistent data found late with no evidence",
+   "design": "Catch narrowly, log with frappe.log_error, re-raise or mark the record failed; no bare except/pass in jobs, hooks and integrations",
+   "detect": "Scan rule R08; Error Log gaps versus known failures",
+   "evidence": "S",
+   "affects": "background jobs, integrations"
+  },
+  {
+   "id": "F45",
+   "area": "Database",
+   "title": "SQL built by string formatting",
+   "signal": "SQL injection risk, plan-cache churn, errors on special characters",
+   "design": "Use parameters or the query builder; whitelist identifiers; review every frappe.db.sql that formats a string",
+   "detect": "Scan rule R04; code review",
+   "evidence": "S,G",
+   "affects": "reports, security"
+  },
+  {
+   "id": "F46",
+   "area": "Application",
+   "title": "Cross-app hook collisions",
+   "signal": "One app silently replaces another's DocType class or whitelisted method",
+   "design": "Prefer extend_doctype_class mixins; avoid overriding the same whitelisted method in two apps; test with every app installed; list all overrides in the design",
+   "detect": "Collision report in ecosystem-scan; rules H03 and H04",
+   "evidence": "V,S",
+   "affects": "customisation, upgrades"
+  },
+  {
+   "id": "F47",
+   "area": "Infrastructure",
+   "title": "Unsafe calls in application or build code",
+   "signal": "Code injection or unverified TLS (shell=True, verify=False, eval, exec, pickle, yaml.load)",
+   "design": "Avoid them; if unavoidable validate and whitelist inputs, keep TLS verification on, sandbox the process",
+   "detect": "Scan rule R11; code review",
+   "evidence": "S",
+   "affects": "security, integrations"
+  },
+  {
+   "id": "F48",
+   "area": "Application",
+   "title": "Whitelisted methods without HTTP method or type hints (GET with side effects)",
+   "signal": "State-changing endpoints reachable by GET skip CSRF; unvalidated argument shapes (filters passed as strings) bypass checks",
+   "design": "Give every whitelisted method methods=[...] and type hints on every parameter; no side effects on GET; validate types with isinstance at the boundary; run the Frappe semgrep rules in CI",
+   "detect": "Scan rules R18 and R25; semgrep whitelisted rules",
+   "evidence": "V,S",
+   "affects": "security, integrations"
+  },
+  {
+   "id": "F49",
+   "area": "Application",
+   "title": "Tenant state leaks between sites",
+   "signal": "One tenant sees another's data or cache; a Redis flush wipes everyone's queue",
+   "design": "No module-level mutable state; no site-blind caches; use the cache decorators; never flush Redis; make query building stateless",
+   "detect": "Scan rule R22; semgrep frappe-breaks-multitenancy and frappe-redis-flush; multi-site tests",
+   "evidence": "D,S",
+   "affects": "multi-tenant hosting, security"
+  },
+  {
+   "id": "F50",
+   "area": "Database",
+   "title": "Check-then-act races and missing unique constraints",
+   "signal": "Duplicate records or double processing under concurrent requests or jobs",
+   "design": "Back existence checks with a database unique constraint and handle the duplicate error; make job handlers idempotent; lock parent and children together",
+   "detect": "Duplicate-entry errors; reconciliation reports",
+   "evidence": "D",
+   "affects": "results, imports, sync"
+  },
+  {
+   "id": "F51",
+   "area": "Database",
+   "title": "Unindexed filters and locks",
+   "signal": "Slow forms and lists; SELECT FOR UPDATE on an unindexed filter locks scanned rows and gaps",
+   "design": "Commit indexes in the app; index every filtered or joined column and every query a form load makes; make locking queries use an index; keep the database ordering consistent",
+   "detect": "Slow query log; EXPLAIN; InnoDB lock waits",
+   "evidence": "D",
+   "affects": "reports, approvals"
+  }
+ ],
+ "design_rules": [
+  "Every bulk operation is chunked, idempotent and runs in the background; no request or transaction may touch an unbounded number of rows (F06, F14, F16).",
+  "No critical duty depends on one fragile component: scheduler, realtime, Redis and email each have a second path or a reconciliation job (F13, F15, F20, F21).",
+  "Audit evidence is never deleted by retention: archive first, verify, then clear (F01, F08, F33).",
+  "Capacity is budgeted, not defaulted: disk, inodes, tmpdir, file descriptors, connections and workers are sized from site and table counts and alarmed (F01 to F03, F26).",
+  "Schema changes are additive and rehearsed on production-sized data (F09, F25, F40).",
+  "Identity is unique and stable: UUIDs or site-prefixed IDs for high-volume records, business IDs that are never reused, and named users instead of shared logins (F18, F34, F37).",
+  "Records freeze their context: when a record is derived from reference data (rules, limits, units, versions), copy the version used onto the record so later changes cannot rewrite history (F36).",
+  "Restores are rehearsed, including files, site config and encryption key (F27, F28).",
+  "Each external dependency has a status check and an exit plan (F29)."
+ ],
+ "evidence_levels": {
+  "V": "verified in v16 source or official files",
+  "D": "documentation read via search",
+  "F": "forum or vendor report (anecdotal)",
+  "G": "general engineering knowledge, not verified here",
+  "S": "static scan of cloned ecosystem code (heuristic, see ecosystem-scan.md)"
+ }
+}

@@ -1,0 +1,7 @@
+[project]
+name = "demo_app"
+version = "0.0.1"
+description = "Deliberately flawed example"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"

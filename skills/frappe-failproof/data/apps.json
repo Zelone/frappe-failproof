@@ -1,0 +1,225 @@
+{
+  "_about": "Frappe repositories used as the sample corpus and as sources of the standards. `branch` is what to clone for Frappe v16. Edit freely, or clone anything else with `fetch --repo <url>`.",
+  "apps": [
+    {
+      "name": "frappe",
+      "repo": "https://github.com/frappe/frappe",
+      "branch": "version-16",
+      "role": "framework"
+    },
+    {
+      "name": "erpnext",
+      "repo": "https://github.com/frappe/erpnext",
+      "branch": "version-16",
+      "role": "stock, quality, assets, SLA, CRM"
+    },
+    {
+      "name": "hrms",
+      "repo": "https://github.com/frappe/hrms",
+      "branch": "version-16",
+      "role": "training, shifts, skills"
+    },
+    {
+      "name": "helpdesk",
+      "repo": "https://github.com/frappe/helpdesk",
+      "branch": "version-16",
+      "role": "support desk"
+    },
+    {
+      "name": "crm",
+      "repo": "https://github.com/frappe/crm",
+      "branch": "version-16",
+      "role": "CRM"
+    },
+    {
+      "name": "lms",
+      "repo": "https://github.com/frappe/lms",
+      "branch": "version-16",
+      "role": "training courses"
+    },
+    {
+      "name": "education",
+      "repo": "https://github.com/frappe/education",
+      "branch": "version-16",
+      "role": "course scheduling"
+    },
+    {
+      "name": "payments",
+      "repo": "https://github.com/frappe/payments",
+      "branch": "version-16",
+      "role": "payment gateways"
+    },
+    {
+      "name": "newsletter",
+      "repo": "https://github.com/frappe/newsletter",
+      "branch": "version-16",
+      "role": "mailing"
+    },
+    {
+      "name": "offsite_backups",
+      "repo": "https://github.com/frappe/offsite_backups",
+      "branch": "version-16",
+      "role": "backups"
+    },
+    {
+      "name": "suite",
+      "repo": "https://github.com/frappe/suite",
+      "branch": "develop",
+      "role": "calendar, mail, meet, drive"
+    },
+    {
+      "name": "insights",
+      "repo": "https://github.com/frappe/insights",
+      "branch": "develop",
+      "role": "BI"
+    },
+    {
+      "name": "wiki",
+      "repo": "https://github.com/frappe/wiki",
+      "branch": "develop",
+      "role": "SOP library"
+    },
+    {
+      "name": "builder",
+      "repo": "https://github.com/frappe/builder",
+      "branch": "develop",
+      "role": "website builder"
+    },
+    {
+      "name": "print_designer",
+      "repo": "https://github.com/frappe/print_designer",
+      "branch": "develop",
+      "role": "certificates"
+    },
+    {
+      "name": "gameplan",
+      "repo": "https://github.com/frappe/gameplan",
+      "branch": "develop",
+      "role": "discussions"
+    },
+    {
+      "name": "raven",
+      "repo": "https://github.com/frappe/raven",
+      "branch": "develop",
+      "role": "chat"
+    },
+    {
+      "name": "telephony",
+      "repo": "https://github.com/frappe/telephony",
+      "branch": "develop",
+      "role": "calls"
+    },
+    {
+      "name": "whatsapp",
+      "repo": "https://github.com/frappe/whatsapp",
+      "branch": "develop",
+      "role": "messaging"
+    },
+    {
+      "name": "frappe-forms",
+      "repo": "https://github.com/frappe/frappe-forms",
+      "branch": "develop",
+      "role": "form builder"
+    },
+    {
+      "name": "frappe_docker",
+      "repo": "https://github.com/frappe/frappe_docker",
+      "branch": "main",
+      "role": "container setup"
+    },
+    {
+      "name": "helm",
+      "repo": "https://github.com/frappe/helm",
+      "branch": "main",
+      "role": "kubernetes chart"
+    },
+    {
+      "name": "pilot",
+      "repo": "https://github.com/frappe/pilot",
+      "branch": "develop",
+      "role": "server manager"
+    },
+    {
+      "name": "press",
+      "repo": "https://github.com/frappe/press",
+      "branch": "develop",
+      "role": "hosting platform"
+    },
+    {
+      "name": "bench",
+      "repo": "https://github.com/frappe/bench",
+      "branch": "develop",
+      "role": "CLI"
+    },
+    {
+      "name": "frappectl",
+      "repo": "https://github.com/frappe/frappectl",
+      "branch": "main",
+      "role": "API client"
+    },
+    {
+      "name": "semgrep-rules",
+      "repo": "https://github.com/frappe/semgrep-rules",
+      "branch": "main",
+      "role": "Frappe security rules"
+    },
+    {
+      "name": "skills",
+      "repo": "https://github.com/frappe/skills",
+      "branch": "main",
+      "role": "Frappe agent skills"
+    },
+    {
+      "name": "frappe-claude-plugin",
+      "repo": "https://github.com/frappe/frappe-claude-plugin",
+      "branch": "main",
+      "role": "Frappe Claude plugin"
+    }
+  ],
+  "sparse_patterns": [
+    "*.py",
+    "*.json",
+    "*.toml",
+    "*.yml",
+    "*.yaml",
+    "*.cnf",
+    "*.conf",
+    "*.cfg",
+    "*.ini",
+    "*.sh",
+    "*.tf",
+    "*.tpl",
+    "Dockerfile*",
+    "Containerfile*",
+    "README*",
+    "LICENSE*",
+    "license*",
+    "patches.txt",
+    "modules.txt",
+    "hooks.md",
+    "CONTRIBUTING*",
+    "STANDARDS*",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "SECURITY*",
+    "ARCHITECTURE.md",
+    "CONTEXT*.md",
+    "CODE_OF_CONDUCT*",
+    "CODEOWNERS",
+    ".editorconfig",
+    ".eslintrc*",
+    ".prettierrc*",
+    ".gitattributes",
+    ".flake8",
+    ".mergify.yml",
+    "*.md",
+    "commitlint*",
+    "codecov.yml",
+    "!**/docs/**",
+    "!**/node_modules/**",
+    "!package-lock.json",
+    "!*.min.js",
+    "!**/locale/**",
+    "!**/translations/**"
+  ]
+}

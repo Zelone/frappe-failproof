@@ -1,0 +1,278 @@
+{
+ "date": "2026-12-02",
+ "target_frappe": "16.62.0",
+ "collisions": {
+  "override_doctype_class": {}
+ },
+ "apps": [
+  {
+   "name": "demo-app",
+   "stats": {
+    "py_files": 6,
+    "scheduler_jobs": 1,
+    "hooks_files": 1,
+    "doctypes": 1,
+    "patches": 0
+   },
+   "compat": {
+    "frappe_spec": ">=16.0.0,<17.0.0",
+    "v16_ok": true,
+    "python": null,
+    "license": null
+   },
+   "structure": {
+    "ST01": {
+     "ok": true,
+     "detail": ">=16.0.0,<17.0.0"
+    },
+    "ST02": {
+     "ok": false,
+     "detail": "missing"
+    },
+    "ST03": {
+     "ok": true,
+     "detail": "ok"
+    },
+    "ST04": {
+     "ok": true,
+     "detail": "ok"
+    },
+    "ST05": {
+     "ok": false,
+     "detail": "no .pre-commit-config.yaml"
+    },
+    "ST06": {
+     "ok": false,
+     "detail": "no [tool.ruff]"
+    },
+    "ST07": {
+     "ok": false,
+     "detail": "0 workflow files"
+    },
+    "ST08": {
+     "ok": false,
+     "detail": "no licence file"
+    },
+    "ST09": {
+     "ok": true,
+     "detail": "found"
+    },
+    "ST10": {
+     "ok": false,
+     "detail": "no commitlint config, pre-commit hook or workflow"
+    },
+    "ST11": {
+     "ok": false,
+     "detail": "no CODEOWNERS or SECURITY.md"
+    },
+    "ST12": {
+     "ok": false,
+     "detail": "0 test files"
+    },
+    "ST13": {
+     "ok": false,
+     "detail": "not referenced in CI or pre-commit"
+    },
+    "ST15": {
+     "ok": false,
+     "detail": "0/1 controllers"
+    },
+    "ST16": {
+     "ok": false,
+     "detail": "no .editorconfig"
+    }
+   },
+   "findings": {
+    "R09": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       6,
+       "export_everything"
+      ]
+     ]
+    },
+    "R18": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       6,
+       "export_everything"
+      ]
+     ]
+    },
+    "R25": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       6,
+       "export_everything"
+      ]
+     ]
+    },
+    "R03": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       7,
+       "frappe.get_all"
+      ]
+     ]
+    },
+    "R05": {
+     "count": 2,
+     "samples": [
+      [
+       "demo_app/api.py",
+       9,
+       "frappe.get_doc"
+      ],
+      [
+       "demo_app/api.py",
+       22,
+       "frappe.get_doc"
+      ]
+     ]
+    },
+    "R07": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       10,
+       "frappe.enqueue"
+      ]
+     ]
+    },
+    "R04": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       11,
+       "dynamic SQL"
+      ]
+     ]
+    },
+    "R01": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       12,
+       "requests.get"
+      ]
+     ]
+    },
+    "R08": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       15,
+       "except: pass"
+      ]
+     ]
+    },
+    "R06": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/api.py",
+       24,
+       "in recalculate_all"
+      ]
+     ]
+    },
+    "R17": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/events.py",
+       10,
+       "manual commit"
+      ]
+     ]
+    },
+    "H01": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/hooks.py",
+       0,
+       "doc_events['*']"
+      ]
+     ]
+    },
+    "R02": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/events.py",
+       8,
+       "demo_app.events.on_task_update (Task)"
+      ]
+     ]
+    },
+    "H02": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/hooks.py",
+       0,
+       "cron * * * * *"
+      ]
+     ]
+    },
+    "H03": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/hooks.py",
+       0,
+       "Task"
+      ]
+     ]
+    },
+    "D01": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/demo_app/doctype/demo_item/demo_item.json",
+       0,
+       "Demo Item"
+      ]
+     ]
+    },
+    "D02": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/demo_app/doctype/demo_item/demo_item.json",
+       0,
+       "Demo Item"
+      ]
+     ]
+    },
+    "D04": {
+     "count": 1,
+     "samples": [
+      [
+       "demo_app/demo_app/doctype/demo_item/demo_item.json",
+       0,
+       "Demo Item"
+      ]
+     ]
+    }
+   },
+   "infra": {},
+   "infra_files": 0,
+   "fetch": {},
+   "parse_failures": 0
+  }
+ ]
+}

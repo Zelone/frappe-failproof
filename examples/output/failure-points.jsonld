@@ -1,0 +1,984 @@
+{
+ "@context": {
+  "fp": "https://example.org/failproof#",
+  "schema": "https://schema.org/",
+  "name": "schema:name",
+  "description": "schema:description",
+  "area": "fp:area",
+  "evidence": "fp:evidence",
+  "signal": "fp:signal",
+  "detection": "fp:detection",
+  "affects": {
+   "@id": "fp:affects",
+   "@type": "@id"
+  },
+  "partOf": {
+   "@id": "fp:partOf",
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "fp:register",
+   "@type": "fp:Register",
+   "name": "Failure-point register",
+   "description": "51 failure points with design countermeasures"
+  },
+  {
+   "@id": "fp:part-doctype-design",
+   "@type": "fp:Part",
+   "name": "DocType design"
+  },
+  {
+   "@id": "fp:part-sla",
+   "@type": "fp:Part",
+   "name": "SLA"
+  },
+  {
+   "@id": "fp:part-ui",
+   "@type": "fp:Part",
+   "name": "UI"
+  },
+  {
+   "@id": "fp:part-access",
+   "@type": "fp:Part",
+   "name": "access"
+  },
+  {
+   "@id": "fp:part-all-background-work",
+   "@type": "fp:Part",
+   "name": "all background work"
+  },
+  {
+   "@id": "fp:part-app-tier",
+   "@type": "fp:Part",
+   "name": "app tier"
+  },
+  {
+   "@id": "fp:part-approvals",
+   "@type": "fp:Part",
+   "name": "approvals"
+  },
+  {
+   "@id": "fp:part-archive",
+   "@type": "fp:Part",
+   "name": "archive"
+  },
+  {
+   "@id": "fp:part-audit",
+   "@type": "fp:Part",
+   "name": "audit"
+  },
+  {
+   "@id": "fp:part-audit-trail",
+   "@type": "fp:Part",
+   "name": "audit trail"
+  },
+  {
+   "@id": "fp:part-availability",
+   "@type": "fp:Part",
+   "name": "availability"
+  },
+  {
+   "@id": "fp:part-background-jobs",
+   "@type": "fp:Part",
+   "name": "background jobs"
+  },
+  {
+   "@id": "fp:part-backups",
+   "@type": "fp:Part",
+   "name": "backups"
+  },
+  {
+   "@id": "fp:part-catalogue",
+   "@type": "fp:Part",
+   "name": "catalogue"
+  },
+  {
+   "@id": "fp:part-certificates",
+   "@type": "fp:Part",
+   "name": "certificates"
+  },
+  {
+   "@id": "fp:part-compliance",
+   "@type": "fp:Part",
+   "name": "compliance"
+  },
+  {
+   "@id": "fp:part-customisation",
+   "@type": "fp:Part",
+   "name": "customisation"
+  },
+  {
+   "@id": "fp:part-dashboards",
+   "@type": "fp:Part",
+   "name": "dashboards"
+  },
+  {
+   "@id": "fp:part-database",
+   "@type": "fp:Part",
+   "name": "database"
+  },
+  {
+   "@id": "fp:part-disaster-recovery",
+   "@type": "fp:Part",
+   "name": "disaster recovery"
+  },
+  {
+   "@id": "fp:part-escalation",
+   "@type": "fp:Part",
+   "name": "escalation"
+  },
+  {
+   "@id": "fp:part-files",
+   "@type": "fp:Part",
+   "name": "files"
+  },
+  {
+   "@id": "fp:part-imports",
+   "@type": "fp:Part",
+   "name": "imports"
+  },
+  {
+   "@id": "fp:part-infrastructure-choices",
+   "@type": "fp:Part",
+   "name": "infrastructure choices"
+  },
+  {
+   "@id": "fp:part-instruments",
+   "@type": "fp:Part",
+   "name": "instruments"
+  },
+  {
+   "@id": "fp:part-integrations",
+   "@type": "fp:Part",
+   "name": "integrations"
+  },
+  {
+   "@id": "fp:part-long-jobs",
+   "@type": "fp:Part",
+   "name": "long jobs"
+  },
+  {
+   "@id": "fp:part-multi-tenant-hosting",
+   "@type": "fp:Part",
+   "name": "multi-tenant hosting"
+  },
+  {
+   "@id": "fp:part-notifications",
+   "@type": "fp:Part",
+   "name": "notifications"
+  },
+  {
+   "@id": "fp:part-operations",
+   "@type": "fp:Part",
+   "name": "operations"
+  },
+  {
+   "@id": "fp:part-performance",
+   "@type": "fp:Part",
+   "name": "performance"
+  },
+  {
+   "@id": "fp:part-releases",
+   "@type": "fp:Part",
+   "name": "releases"
+  },
+  {
+   "@id": "fp:part-reports",
+   "@type": "fp:Part",
+   "name": "reports"
+  },
+  {
+   "@id": "fp:part-request-intake",
+   "@type": "fp:Part",
+   "name": "request intake"
+  },
+  {
+   "@id": "fp:part-results",
+   "@type": "fp:Part",
+   "name": "results"
+  },
+  {
+   "@id": "fp:part-results-entry",
+   "@type": "fp:Part",
+   "name": "results entry"
+  },
+  {
+   "@id": "fp:part-samples",
+   "@type": "fp:Part",
+   "name": "samples"
+  },
+  {
+   "@id": "fp:part-security",
+   "@type": "fp:Part",
+   "name": "security"
+  },
+  {
+   "@id": "fp:part-sync",
+   "@type": "fp:Part",
+   "name": "sync"
+  },
+  {
+   "@id": "fp:part-upgrades",
+   "@type": "fp:Part",
+   "name": "upgrades"
+  },
+  {
+   "@id": "fp:part-web-tier",
+   "@type": "fp:Part",
+   "name": "web tier"
+  },
+  {
+   "@id": "fp:part-worksheets",
+   "@type": "fp:Part",
+   "name": "worksheets"
+  },
+  {
+   "@id": "fp:f01",
+   "@type": "fp:FailurePoint",
+   "name": "F01 Disk, inode or tmpdir full",
+   "area": "Database",
+   "evidence": "V,D",
+   "signal": "MariaDB error 1004 or 1114 (errno 28), stalls, crash, failed recovery",
+   "detection": "Alarms at 80 percent for disk and inodes; System Health Report db_storage_usage, binary_logging, backups_size",
+   "description": "Separate volumes for datadir, tmpdir, binlogs and backups; binlog expiry set explicitly; archive then purge logs; size tmp for the largest report; plan free space of at least the largest table for ALTER",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-database",
+    "fp:part-backups"
+   ]
+  },
+  {
+   "@id": "fp:f02",
+   "@type": "fp:FailurePoint",
+   "name": "F02 Open-file limit with many tenants or tables",
+   "area": "Database",
+   "evidence": "V,G",
+   "signal": "Error 1004 with errno 24, 'too many open files', slow start",
+   "detection": "Open_files vs open_files_limit; /proc/<pid>/limits",
+   "description": "Size open_files_limit, table_open_cache, table_definition_cache, innodb_open_files and the process or container nofile for sites x tables; official compose sets none of them; cap sites per DB server",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-database",
+    "fp:part-multi-tenant-hosting"
+   ]
+  },
+  {
+   "@id": "fp:f03",
+   "@type": "fp:FailurePoint",
+   "name": "F03 Too many connections (1040)",
+   "area": "Database",
+   "evidence": "D,F",
+   "signal": "Intermittent delays or errors during list and count calls",
+   "detection": "Max_used_connections; connection errors in Error Log",
+   "description": "Budget connections: gunicorn workers x threads + RQ workers + scheduler + realtime per site; set max_connections and wait_timeout from the budget; cap worker counts; separate heavy tenants",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-app-tier",
+    "fp:part-database"
+   ]
+  },
+  {
+   "@id": "fp:f04",
+   "@type": "fp:FailurePoint",
+   "name": "F04 Lock wait timeout (1205), deadlock (1213), snapshot-isolation conflict (1020)",
+   "area": "Database",
+   "evidence": "D,F",
+   "signal": "Save, submit or rename fails after waiting; background job retried",
+   "detection": "Latest deadlock in InnoDB status; frequency of 1020 in logs",
+   "description": "Keep transactions short; avoid hot rows (counters, Single documents, naming series) in high-write paths; consistent lock order; chunk imports; set --innodb-snapshot-isolation=OFF as the official compose does; make background jobs idempotent (they are retried)",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-results-entry",
+    "fp:part-imports"
+   ]
+  },
+  {
+   "@id": "fp:f05",
+   "@type": "fp:FailurePoint",
+   "name": "F05 Server has gone away / packet too large",
+   "area": "Database",
+   "evidence": "D",
+   "signal": "2006 or 2013 on large saves or long idle workers",
+   "detection": "Error Log",
+   "description": "Keep large blobs out of the database (S3 for files); set max_allowed_packet and wait_timeout consciously; reconnect-safe jobs",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-files",
+    "fp:part-long-jobs"
+   ]
+  },
+  {
+   "@id": "fp:f06",
+   "@type": "fp:FailurePoint",
+   "name": "F06 Too many writes in one transaction",
+   "area": "Database",
+   "evidence": "V",
+   "signal": "Action fails and is reverted with 'Too many changes to database in single action'",
+   "detection": "TooManyWritesError in Error Log",
+   "description": "Frappe aborts a transaction after 200,000 writes (config max_writes_per_transaction); design bulk operations (worksheet with many results, mass import) as chunked background jobs with commits between chunks",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-worksheets",
+    "fp:part-imports"
+   ]
+  },
+  {
+   "@id": "fp:f07",
+   "@type": "fp:FailurePoint",
+   "name": "F07 Slow or unbounded queries",
+   "area": "Database",
+   "evidence": "V,F",
+   "signal": "504 or 502 on lists and reports, QueryTimeoutError",
+   "detection": "Slow query log; QueryTimeoutError",
+   "description": "Mandatory filters and pagination on large DocTypes; indexes designed with the query (EXPLAIN first); heavy reports as Prepared Reports; analytics off the primary (Insights/DuckDB or a replica); enable the statement timeout (enable_db_statement_timeout, max_statement_time)",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-reports",
+    "fp:part-dashboards"
+   ]
+  },
+  {
+   "@id": "fp:f08",
+   "@type": "fp:FailurePoint",
+   "name": "F08 Table bloat (Version, Error Log, Activity Log, Email Queue, Communication)",
+   "area": "Database",
+   "evidence": "V,F",
+   "signal": "Slow saves and lists, growing disk; reports of millions of Version rows",
+   "detection": "top_db_tables in System Health Report",
+   "description": "Retention policy per log DocType; export to the log archive BEFORE clearing (Activity Log defaults to 90 days); never delete audit history without an archive; diagnose with the slow query log before adding indexes",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-audit-trail",
+    "fp:part-performance"
+   ]
+  },
+  {
+   "@id": "fp:f09",
+   "@type": "fp:FailurePoint",
+   "name": "F09 ALTER TABLE or migrate on large tables",
+   "area": "Database",
+   "evidence": "V,G",
+   "signal": "Long locks, disk spike, failed or half-finished migrate",
+   "detection": "migrate duration in staging",
+   "description": "Additive schema changes only; run migrate off-hours; rehearse on a production-size copy; backup first; idempotent patches; keep an expand-then-contract habit",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-releases"
+   ]
+  },
+  {
+   "@id": "fp:f10",
+   "@type": "fp:FailurePoint",
+   "name": "F10 InnoDB row-size and index limits",
+   "area": "Database",
+   "evidence": "G",
+   "signal": "Error creating or altering a DocType with many fields",
+   "detection": "DocType save errors in staging",
+   "description": "Prefer child tables and Long Text over very wide parents; keep DocTypes narrow; test DocType creation on the target MariaDB version",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-doctype-design"
+   ]
+  },
+  {
+   "@id": "fp:f11",
+   "@type": "fp:FailurePoint",
+   "name": "F11 Single database node is a single point of failure",
+   "area": "Database",
+   "evidence": "G",
+   "signal": "Whole system down on host or volume failure",
+   "detection": "Restore drill result; replication lag",
+   "description": "Define RPO and RTO; backups plus binlog point-in-time recovery; tested restores; consider a replica for reads and failover; spread tenants over several DB servers",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-availability"
+   ]
+  },
+  {
+   "@id": "fp:f12",
+   "@type": "fp:FailurePoint",
+   "name": "F12 MariaDB version drift",
+   "area": "Database",
+   "evidence": "V,D",
+   "signal": "Behaviour changes after upgrade (v16 needs 11.8; snapshot isolation default changed)",
+   "detection": "Version check in System Health Report",
+   "description": "Pin the MariaDB version in IaC; run mariadb-upgrade; rehearse upgrades; keep my.cnf under version control",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-operations"
+   ]
+  },
+  {
+   "@id": "fp:f13",
+   "@type": "fp:FailurePoint",
+   "name": "F13 Scheduler inactive or stuck",
+   "area": "Application",
+   "evidence": "D,F",
+   "signal": "Scheduled jobs, emails, escalations and archives silently stop",
+   "detection": "bench doctor, show-pending-jobs; System Health Report scheduler_status and failing_scheduled_jobs",
+   "description": "Run a heartbeat job that writes a timestamp and alert when it is old; do not depend on the scheduler alone for critical duties (use a CronJob or external check); start Redis before workers",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-sla",
+    "fp:part-archive",
+    "fp:part-notifications"
+   ]
+  },
+  {
+   "@id": "fp:f14",
+   "@type": "fp:FailurePoint",
+   "name": "F14 Queue overload and job timeouts",
+   "area": "Application",
+   "evidence": "V,D",
+   "signal": "enqueue raises QueueOverloaded at 500 pending jobs (max_queued_jobs); jobs killed at the queue timeout (default 300 s)",
+   "detection": "Queue length per queue; System Health Report queue_status",
+   "description": "Never enqueue one job per row; batch; use separate queues (short, default, long) with explicit timeouts; backpressure on producers; jobs idempotent and resumable",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-imports",
+    "fp:part-notifications"
+   ]
+  },
+  {
+   "@id": "fp:f15",
+   "@type": "fp:FailurePoint",
+   "name": "F15 Redis loss or eviction",
+   "area": "Application",
+   "evidence": "G,D",
+   "signal": "Queued jobs vanish, cache misses, realtime gaps",
+   "detection": "Redis memory and evictions",
+   "description": "Treat Redis queue data as volatile: persist progress in the database and add a reconciliation job that re-enqueues unprocessed rows; separate cache and queue instances in production; no eviction on the queue; AOF on",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-all-background-work"
+   ]
+  },
+  {
+   "@id": "fp:f16",
+   "@type": "fp:FailurePoint",
+   "name": "F16 Gunicorn timeouts, 502 and 504",
+   "area": "Application",
+   "evidence": "V",
+   "signal": "Long requests killed; users see gateway errors",
+   "detection": "Gateway error rate; request latency",
+   "description": "Official defaults are 2 workers, 4 threads, 120 s timeout; keep requests short, move PDF, import and report work to background jobs; size workers to CPU and memory; recycle workers",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-web-tier"
+   ]
+  },
+  {
+   "@id": "fp:f17",
+   "@type": "fp:FailurePoint",
+   "name": "F17 Concurrent editing of the same record",
+   "area": "Application",
+   "evidence": "V",
+   "signal": "TimestampMismatchError 'document has been modified'; lost updates",
+   "detection": "TimestampMismatchError rate",
+   "description": "Result and approval screens: optimistic concurrency with a clear message; document locks for long edits (expire after 3 hours); avoid two analysts on one result row; do not auto-merge results",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-results",
+    "fp:part-approvals"
+   ]
+  },
+  {
+   "@id": "fp:f18",
+   "@type": "fp:FailurePoint",
+   "name": "F18 Naming collisions and hot counters",
+   "area": "Application",
+   "evidence": "V,G",
+   "signal": "Duplicate-name errors; contention on the series counter at high write rates",
+   "detection": "Duplicate-entry errors",
+   "description": "UUID or hash names for high-volume DocTypes (results, log rows); human-facing IDs through format or series on a few DocTypes only; stable IDs across sites",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-samples",
+    "fp:part-results",
+    "fp:part-sync"
+   ]
+  },
+  {
+   "@id": "fp:f19",
+   "@type": "fp:FailurePoint",
+   "name": "F19 Abuse and floods on public endpoints",
+   "area": "Application",
+   "evidence": "V",
+   "signal": "Public web form or guest API overwhelms the site",
+   "detection": "Rate-limit hits; Web Form submission volume",
+   "description": "Enable the rate limiter (rate_limit limit and window); separate ingress limits for guest paths; validation and size limits; captcha or proof-of-work if abused",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-request-intake"
+   ]
+  },
+  {
+   "@id": "fp:f20",
+   "@type": "fp:FailurePoint",
+   "name": "F20 Realtime server or websocket path down",
+   "area": "Application",
+   "evidence": "V",
+   "signal": "No live updates, stale lists",
+   "detection": "socketio_ping_check in System Health Report",
+   "description": "v16 realtime is a separate Python Socket.IO process: monitor and proxy it; never use realtime as the only delivery of a critical notification (persist in Notification Log and email too)",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-notifications",
+    "fp:part-ui"
+   ]
+  },
+  {
+   "@id": "fp:f21",
+   "@type": "fp:FailurePoint",
+   "name": "F21 Email queue stuck or rejected",
+   "area": "Application",
+   "evidence": "V,G",
+   "signal": "Approvals and alerts not delivered",
+   "detection": "failed_emails, pending_emails",
+   "description": "Two channels for critical alerts; monitor failed and pending counts; SPF/DKIM; provider rate limits; Email Queue is cleared after 30 days so archive if needed",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-approvals",
+    "fp:part-escalation"
+   ]
+  },
+  {
+   "@id": "fp:f22",
+   "@type": "fp:FailurePoint",
+   "name": "F22 PDF generation load (Chromium)",
+   "area": "Application",
+   "evidence": "V,G",
+   "signal": "Memory spikes, timeouts on certificates and large reports",
+   "detection": "Worker OOM kills; PDF duration",
+   "description": "Generate PDFs in background with limited concurrency; cache issued certificates as Files; test fonts and layout; set container memory limits with headroom",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-certificates"
+   ]
+  },
+  {
+   "@id": "fp:f23",
+   "@type": "fp:FailurePoint",
+   "name": "F23 File storage failures",
+   "area": "Application",
+   "evidence": "G",
+   "signal": "Upload succeeds but S3 copy fails, or local disk fills",
+   "detection": "Count of files without s3_key; S3 errors",
+   "description": "Upload with retry job, keep the local copy until the object is verified; store both URLs; alarms on pending uploads; nginx and Frappe upload limits aligned",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-files"
+   ]
+  },
+  {
+   "@id": "fp:f24",
+   "@type": "fp:FailurePoint",
+   "name": "F24 Clock and timezone errors",
+   "area": "Application",
+   "evidence": "G",
+   "signal": "Wrong timestamps, disputed audit entries, wrong SLA times",
+   "detection": "Clock drift alarms",
+   "description": "NTP on every host; store UTC where you control the schema; datetimes in Frappe live in the system timezone, so fix the system timezone and never change it; per-region rules in a Lab Region master",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-audit",
+    "fp:part-sla"
+   ]
+  },
+  {
+   "@id": "fp:f25",
+   "@type": "fp:FailurePoint",
+   "name": "F25 Failed or partial migrate",
+   "area": "Application",
+   "evidence": "V,G",
+   "signal": "Site in a half-migrated state after an upgrade",
+   "detection": "migrate exit status per site",
+   "description": "Backup first; maintenance mode; migrate on staging with a copy of production data; idempotent patches; document rollback = restore; v16 hooks cannot commit, so test patches under that rule",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-releases"
+   ]
+  },
+  {
+   "@id": "fp:f26",
+   "@type": "fp:FailurePoint",
+   "name": "F26 Noisy neighbour in a shared multi-tenant server",
+   "area": "Application",
+   "evidence": "G",
+   "signal": "One company's import or report slows everyone",
+   "detection": "Per-site query and job metrics",
+   "description": "Per-tenant rate limits and queue separation; dedicated worker pools; move large tenants to their own bench or DB; capacity tests with the largest tenant",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-multi-tenant-hosting"
+   ]
+  },
+  {
+   "@id": "fp:f27",
+   "@type": "fp:FailurePoint",
+   "name": "F27 Lost encryption key or site config",
+   "area": "Application",
+   "evidence": "G",
+   "signal": "Encrypted Password fields unreadable after restore",
+   "detection": "Restore drill",
+   "description": "Back up site_config (encryption_key) separately from the database and test a restore that includes it",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-backups"
+   ]
+  },
+  {
+   "@id": "fp:f28",
+   "@type": "fp:FailurePoint",
+   "name": "F28 Untested backups and restores",
+   "area": "Infrastructure",
+   "evidence": "G",
+   "signal": "Backups exist but cannot be restored; backups share the failing disk",
+   "detection": "Restore drill log; archive verification",
+   "description": "Offsite copies (S3 with Object Lock), separate failure domain, quarterly restore drill that includes files, config and key; log archive verified by checksum",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-disaster-recovery"
+   ]
+  },
+  {
+   "@id": "fp:f29",
+   "@type": "fp:FailurePoint",
+   "name": "F29 Retired or archived dependencies",
+   "area": "Infrastructure",
+   "evidence": "D",
+   "signal": "Security fixes stop; images disappear",
+   "detection": "Dependency review",
+   "description": "ingress-nginx retired March 2026 and the MinIO community edition is archived: choose maintained alternatives (Gateway API, SeaweedFS/Garage or cloud S3); track dependency status quarterly",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-infrastructure-choices"
+   ]
+  },
+  {
+   "@id": "fp:f30",
+   "@type": "fp:FailurePoint",
+   "name": "F30 Certificate, DNS and secret expiry",
+   "area": "Infrastructure",
+   "evidence": "G",
+   "signal": "Sudden outage or failed integrations",
+   "detection": "Expiry monitor",
+   "description": "Automated renewal (ACME), expiry alerts at 30 and 7 days, secrets rotation calendar, secrets in a vault or sealed files",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-access",
+    "fp:part-integrations"
+   ]
+  },
+  {
+   "@id": "fp:f31",
+   "@type": "fp:FailurePoint",
+   "name": "F31 Cloud storage performance limits",
+   "area": "Infrastructure",
+   "evidence": "G",
+   "signal": "Burst credits exhausted or IOPS ceiling reached",
+   "detection": "EBS metrics",
+   "description": "Provision gp3 with explicit IOPS and throughput or equivalent; watch queue depth; avoid network filesystems for the datadir",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-database"
+   ]
+  },
+  {
+   "@id": "fp:f32",
+   "@type": "fp:FailurePoint",
+   "name": "F32 Region or provider outage",
+   "area": "Infrastructure",
+   "evidence": "G",
+   "signal": "No access to the system",
+   "detection": "DR exercise",
+   "description": "State RPO and RTO; replicate backups to a second region; documented manual procedures for labs to continue on paper and back-enter with traceability",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-availability"
+   ]
+  },
+  {
+   "@id": "fp:f33",
+   "@type": "fp:FailurePoint",
+   "name": "F33 Audit trail disabled, editable, unreviewed or short-lived",
+   "area": "Domain (laboratory)",
+   "evidence": "F,G,V",
+   "signal": "Inspection findings; missing history",
+   "detection": "Audit-trail review records; alert on tracking change",
+   "description": "track_changes on every DocType that holds regulated records; restrict who can change DocType settings and alert on changes to tracking; immutable archive in S3 Object Lock; periodic audit-trail review as a recorded task; retention at least as long as the records; never delete, cancel and amend",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-audit",
+    "fp:part-compliance"
+   ]
+  },
+  {
+   "@id": "fp:f34",
+   "@type": "fp:FailurePoint",
+   "name": "F34 Shared credentials and weak attribution",
+   "area": "Domain (laboratory)",
+   "evidence": "F",
+   "signal": "Cannot say who changed a result",
+   "detection": "Login anomaly review",
+   "description": "Unique named accounts, SSO and 2FA, no shared logins, session limits; service accounts only for integrations with narrow roles",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-access"
+   ]
+  },
+  {
+   "@id": "fp:f35",
+   "@type": "fp:FailurePoint",
+   "name": "F35 Retrospective or manual transcription errors",
+   "area": "Domain (laboratory)",
+   "evidence": "F",
+   "signal": "Wrong results, back-dated entries",
+   "detection": "Late-entry report",
+   "description": "Capture directly from instruments where possible; entry date and time recorded by the system; late entry needs a reason and approval; locked fields after review",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-results"
+   ]
+  },
+  {
+   "@id": "fp:f36",
+   "@type": "fp:FailurePoint",
+   "name": "F36 Method, specification or limit changes alter old results",
+   "area": "Domain (laboratory)",
+   "evidence": "G",
+   "signal": "Past results re-evaluate against new limits",
+   "detection": "Regression tests per release",
+   "description": "Version methods and specifications; snapshot the specification and units on each result when it is created; calculations pinned to a method version; tests for every calculation",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-results",
+    "fp:part-catalogue"
+   ]
+  },
+  {
+   "@id": "fp:f37",
+   "@type": "fp:FailurePoint",
+   "name": "F37 Sample identity and chain-of-custody mix-ups",
+   "area": "Domain (laboratory)",
+   "evidence": "G",
+   "signal": "Wrong sample linked to a result or certificate",
+   "detection": "Orphan and duplicate checks",
+   "description": "Unique non-reused IDs, barcode with check digit, scan-to-confirm at each movement, movement log immutable, duplicate-label guards",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-samples"
+   ]
+  },
+  {
+   "@id": "fp:f38",
+   "@type": "fp:FailurePoint",
+   "name": "F38 Approvals stuck or bypassed",
+   "area": "Domain (laboratory)",
+   "evidence": "V,G",
+   "signal": "Samples wait for an absent approver; self-approval",
+   "detection": "Overdue approvals report",
+   "description": "SLA with escalation; delegate or backup approver; Workflow transitions without self-approval; reports of items older than SLA",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-approvals"
+   ]
+  },
+  {
+   "@id": "fp:f39",
+   "@type": "fp:FailurePoint",
+   "name": "F39 Instrument integration duplicates, bursts and bad files",
+   "area": "Domain (laboratory)",
+   "evidence": "G",
+   "signal": "Duplicate results, flood, corrupt data",
+   "detection": "Import reject counts",
+   "description": "Idempotency key per instrument result; quarantine area for unparseable files; throttling; reconciliation of counts with the instrument",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-instruments"
+   ]
+  },
+  {
+   "@id": "fp:f40",
+   "@type": "fp:FailurePoint",
+   "name": "F40 Unvalidated changes reach production",
+   "area": "Domain (laboratory)",
+   "evidence": "F,G",
+   "signal": "Compliance gap after a release",
+   "detection": "Release checklist completed",
+   "description": "Risk-based validation (IQ/OQ/PQ), change control record per release, version pinning of Frappe and apps, staging identical to production, regression tests, signed release notes",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-releases"
+   ]
+  },
+  {
+   "@id": "fp:f41",
+   "@type": "fp:FailurePoint",
+   "name": "F41 HTTP calls without a timeout",
+   "area": "Application",
+   "evidence": "S,G",
+   "signal": "A worker or gunicorn thread hangs on a slow external API; 502/504 and stuck jobs",
+   "detection": "Scan rule R01; stuck RQ jobs; request latency",
+   "description": "Always pass timeout= to requests/urlopen; call integrations from background jobs with retries, backoff and a circuit breaker; wrap in one helper that sets a default",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-integrations",
+    "fp:part-instruments"
+   ]
+  },
+  {
+   "@id": "fp:f42",
+   "@type": "fp:FailurePoint",
+   "name": "F42 Document-event hooks that commit (breaks on v16)",
+   "area": "Application",
+   "evidence": "V,S",
+   "signal": "Handler raises or loses atomicity after upgrading to v16, which forbids commits in doc hooks",
+   "detection": "Scan rule R02; failing hooks after upgrade in staging",
+   "description": "No frappe.db.commit() in doc_events handlers; move follow-up work to enqueue(enqueue_after_commit=True) or a background job; test every handler on v16",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-releases",
+    "fp:part-upgrades"
+   ]
+  },
+  {
+   "@id": "fp:f43",
+   "@type": "fp:FailurePoint",
+   "name": "F43 Unbounded get_all on growing tables",
+   "area": "Database",
+   "evidence": "S,G",
+   "signal": "Memory spikes and slow requests as tables grow; 504 on reports",
+   "detection": "Scan rule R03; slow query log; process memory",
+   "description": "Always pass a limit or paginate; aggregate in SQL; use pluck and keyset pagination; review every unbounded get_all on tables expected to pass about 10,000 rows",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-reports",
+    "fp:part-dashboards"
+   ]
+  },
+  {
+   "@id": "fp:f44",
+   "@type": "fp:FailurePoint",
+   "name": "F44 Silent exception swallowing",
+   "area": "Application",
+   "evidence": "S",
+   "signal": "Failures are invisible; inconsistent data found late with no evidence",
+   "detection": "Scan rule R08; Error Log gaps versus known failures",
+   "description": "Catch narrowly, log with frappe.log_error, re-raise or mark the record failed; no bare except/pass in jobs, hooks and integrations",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-background-jobs",
+    "fp:part-integrations"
+   ]
+  },
+  {
+   "@id": "fp:f45",
+   "@type": "fp:FailurePoint",
+   "name": "F45 SQL built by string formatting",
+   "area": "Database",
+   "evidence": "S,G",
+   "signal": "SQL injection risk, plan-cache churn, errors on special characters",
+   "detection": "Scan rule R04; code review",
+   "description": "Use parameters or the query builder; whitelist identifiers; review every frappe.db.sql that formats a string",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-reports",
+    "fp:part-security"
+   ]
+  },
+  {
+   "@id": "fp:f46",
+   "@type": "fp:FailurePoint",
+   "name": "F46 Cross-app hook collisions",
+   "area": "Application",
+   "evidence": "V,S",
+   "signal": "One app silently replaces another's DocType class or whitelisted method",
+   "detection": "Collision report in ecosystem-scan; rules H03 and H04",
+   "description": "Prefer extend_doctype_class mixins; avoid overriding the same whitelisted method in two apps; test with every app installed; list all overrides in the design",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-customisation",
+    "fp:part-upgrades"
+   ]
+  },
+  {
+   "@id": "fp:f47",
+   "@type": "fp:FailurePoint",
+   "name": "F47 Unsafe calls in application or build code",
+   "area": "Infrastructure",
+   "evidence": "S",
+   "signal": "Code injection or unverified TLS (shell=True, verify=False, eval, exec, pickle, yaml.load)",
+   "detection": "Scan rule R11; code review",
+   "description": "Avoid them; if unavoidable validate and whitelist inputs, keep TLS verification on, sandbox the process",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-security",
+    "fp:part-integrations"
+   ]
+  },
+  {
+   "@id": "fp:f48",
+   "@type": "fp:FailurePoint",
+   "name": "F48 Whitelisted methods without HTTP method or type hints (GET with side effects)",
+   "area": "Application",
+   "evidence": "V,S",
+   "signal": "State-changing endpoints reachable by GET skip CSRF; unvalidated argument shapes (filters passed as strings) bypass checks",
+   "detection": "Scan rules R18 and R25; semgrep whitelisted rules",
+   "description": "Give every whitelisted method methods=[...] and type hints on every parameter; no side effects on GET; validate types with isinstance at the boundary; run the Frappe semgrep rules in CI",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-security",
+    "fp:part-integrations"
+   ]
+  },
+  {
+   "@id": "fp:f49",
+   "@type": "fp:FailurePoint",
+   "name": "F49 Tenant state leaks between sites",
+   "area": "Application",
+   "evidence": "D,S",
+   "signal": "One tenant sees another's data or cache; a Redis flush wipes everyone's queue",
+   "detection": "Scan rule R22; semgrep frappe-breaks-multitenancy and frappe-redis-flush; multi-site tests",
+   "description": "No module-level mutable state; no site-blind caches; use the cache decorators; never flush Redis; make query building stateless",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-multi-tenant-hosting",
+    "fp:part-security"
+   ]
+  },
+  {
+   "@id": "fp:f50",
+   "@type": "fp:FailurePoint",
+   "name": "F50 Check-then-act races and missing unique constraints",
+   "area": "Database",
+   "evidence": "D",
+   "signal": "Duplicate records or double processing under concurrent requests or jobs",
+   "detection": "Duplicate-entry errors; reconciliation reports",
+   "description": "Back existence checks with a database unique constraint and handle the duplicate error; make job handlers idempotent; lock parent and children together",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-results",
+    "fp:part-imports",
+    "fp:part-sync"
+   ]
+  },
+  {
+   "@id": "fp:f51",
+   "@type": "fp:FailurePoint",
+   "name": "F51 Unindexed filters and locks",
+   "area": "Database",
+   "evidence": "D",
+   "signal": "Slow forms and lists; SELECT FOR UPDATE on an unindexed filter locks scanned rows and gaps",
+   "detection": "Slow query log; EXPLAIN; InnoDB lock waits",
+   "description": "Commit indexes in the app; index every filtered or joined column and every query a form load makes; make locking queries use an index; keep the database ordering consistent",
+   "partOf": "fp:register",
+   "affects": [
+    "fp:part-reports",
+    "fp:part-approvals"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+findings.json
+*.egg-info/
+.DS_Store
+Thumbs.db

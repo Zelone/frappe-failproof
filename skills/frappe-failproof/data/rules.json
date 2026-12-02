@@ -1,0 +1,420 @@
+{
+  "code_rules": {
+    "R01": {
+      "title": "HTTP call without timeout",
+      "fp": [
+        "F41",
+        "F16"
+      ],
+      "severity": "medium",
+      "why": "A call to requests or urlopen with no timeout can block a gunicorn or RQ worker indefinitely."
+    },
+    "R02": {
+      "title": "Document-event hook calls frappe.db.commit()",
+      "fp": [
+        "F42",
+        "F25"
+      ],
+      "severity": "high",
+      "why": "Frappe v16 no longer allows document hooks in hooks.py to commit; the handler breaks or misbehaves after the upgrade.",
+      "min_frappe": 16
+    },
+    "R03": {
+      "title": "frappe.get_all/get_list without a limit",
+      "fp": [
+        "F43",
+        "F07"
+      ],
+      "severity": "info",
+      "why": "get_all has no limit by default; on a large table this loads every row into memory."
+    },
+    "R04": {
+      "title": "frappe.db.sql built with string formatting",
+      "fp": [
+        "F45",
+        "F07"
+      ],
+      "severity": "medium",
+      "why": "f-strings, % or .format in SQL risk injection and plan-cache misses; use parameters."
+    },
+    "R05": {
+      "title": "Database read inside a loop (N+1)",
+      "fp": [
+        "F07"
+      ],
+      "severity": "info",
+      "why": "get_doc, get_value, get_all or sql per iteration multiplies queries with data size."
+    },
+    "R06": {
+      "title": "Writes inside a loop in a function that never commits or enqueues",
+      "fp": [
+        "F06",
+        "F14"
+      ],
+      "severity": "medium",
+      "why": "Bulk writes in one transaction reach Frappe's 200,000-write limit and hold locks."
+    },
+    "R07": {
+      "title": "frappe.enqueue inside a loop",
+      "fp": [
+        "F14"
+      ],
+      "severity": "medium",
+      "why": "One job per row can overload the queue (500 pending jobs makes enqueue fail)."
+    },
+    "R08": {
+      "title": "Exception swallowed silently (pass/continue)",
+      "fp": [
+        "F44",
+        "F13"
+      ],
+      "severity": "info",
+      "why": "Errors vanish; failures are discovered late and without evidence."
+    },
+    "R09": {
+      "title": "Guest-accessible whitelisted method",
+      "fp": [
+        "F19"
+      ],
+      "severity": "info",
+      "why": "Public surface that needs rate limiting and strict validation."
+    },
+    "R10": {
+      "title": "ignore_permissions=True",
+      "fp": [
+        "F34"
+      ],
+      "severity": "info",
+      "why": "Bypasses the permission system; every use must be justified."
+    },
+    "R11": {
+      "title": "Unsafe call (eval/exec/pickle/yaml.load/shell=True/verify=False)",
+      "fp": [
+        "F47"
+      ],
+      "severity": "medium",
+      "why": "Code-injection or TLS-validation weaknesses."
+    },
+    "R12": {
+      "title": "time.sleep in application code",
+      "fp": [
+        "F16"
+      ],
+      "severity": "info",
+      "why": "Sleeping inside a worker holds a gunicorn thread or RQ worker."
+    },
+    "R13": {
+      "title": "Deprecated or removed in Frappe v16",
+      "fp": [
+        "F25"
+      ],
+      "severity": "medium",
+      "why": "FrappeTestCase, frappe.flags.in_test and the removed translation APIs need changes on v16.",
+      "min_frappe": 16
+    },
+    "R14": {
+      "title": "frappe.db.commit() inside a whitelisted method",
+      "fp": [
+        "F25",
+        "F04"
+      ],
+      "severity": "info",
+      "why": "Mid-request commits break atomicity and extend lock windows."
+    },
+    "R15": {
+      "title": "has_permission hook with no literal 'return True' (check against the v16 rule)",
+      "fp": [
+        "F25"
+      ],
+      "severity": "info",
+      "why": "In v16 a has_permission hook must return True explicitly; returning None no longer grants access.",
+      "min_frappe": 16
+    },
+    "R16": {
+      "title": "Risky SQL in a patch (ALTER/DROP/TRUNCATE/DELETE without WHERE)",
+      "fp": [
+        "F09",
+        "F25"
+      ],
+      "severity": "medium",
+      "why": "Patches that rewrite big tables lengthen migrate and can fail half way."
+    },
+    "R17": {
+      "title": "Manual frappe.db.commit() call",
+      "fp": [
+        "F04",
+        "F25"
+      ],
+      "severity": "info",
+      "why": "Frappe's rules flag manual commits: they end the transaction and expose partial state."
+    },
+    "R18": {
+      "title": "Whitelisted method without explicit methods=[...]",
+      "fp": [
+        "F48",
+        "F19"
+      ],
+      "severity": "medium",
+      "why": "Without methods the endpoint accepts GET, which skips CSRF; side effects on GET are a security hole."
+    },
+    "R19": {
+      "title": "frappe.qb.get_query without ignore_permissions=False",
+      "fp": [
+        "F34"
+      ],
+      "severity": "medium",
+      "why": "get_query defaults to ignore_permissions=True; user-facing code must pass False."
+    },
+    "R20": {
+      "title": "frappe.set_user call",
+      "fp": [
+        "F34"
+      ],
+      "severity": "info",
+      "why": "Switching the effective user bypasses attribution and permissions; justify each use."
+    },
+    "R21": {
+      "title": "frappe.has_permission result ignored",
+      "fp": [
+        "F34"
+      ],
+      "severity": "medium",
+      "why": "Called as a statement without throw=True, so the check does nothing."
+    },
+    "R22": {
+      "title": "Redis flush call",
+      "fp": [
+        "F49",
+        "F15"
+      ],
+      "severity": "high",
+      "why": "Flushing Redis wipes every tenant's cache and queued jobs."
+    },
+    "R23": {
+      "title": "Monkey-patching a frappe attribute at import time",
+      "fp": [
+        "F46"
+      ],
+      "severity": "medium",
+      "why": "Runtime patching of core breaks future fixes; use hooks or extend_doctype_class."
+    },
+    "R24": {
+      "title": "print() in DocType code",
+      "fp": [
+        "F44"
+      ],
+      "severity": "info",
+      "why": "Debug output instead of logging."
+    },
+    "R25": {
+      "title": "Whitelisted method with parameters lacking type hints",
+      "fp": [
+        "F48",
+        "F19"
+      ],
+      "severity": "medium",
+      "why": "Frappe validates arguments with type hints; unannotated parameters accept any shape."
+    }
+  },
+  "doctype_rules": {
+    "D01": {
+      "title": "DocType sorted by modified",
+      "fp": [
+        "F25"
+      ],
+      "why": "v16 default sort is creation; saved sort_field modified keeps working but check list performance and indexes."
+    },
+    "D02": {
+      "title": "Non-child DocType without track_changes",
+      "fp": [
+        "F33"
+      ],
+      "why": "No Version history for the DocType."
+    },
+    "D03": {
+      "title": "DocType with more than 100 data fields",
+      "fp": [
+        "F10"
+      ],
+      "why": "Wide rows risk InnoDB row-size limits."
+    },
+    "D04": {
+      "title": "naming_series autoname",
+      "fp": [
+        "F18"
+      ],
+      "why": "Series counters are a contention point at high write rates."
+    }
+  },
+  "hook_rules": {
+    "H01": {
+      "title": "doc_events registered for every DocType (*)",
+      "fp": [
+        "F26"
+      ],
+      "why": "Runs on every save of every DocType."
+    },
+    "H02": {
+      "title": "Scheduler event running every minute",
+      "fp": [
+        "F13",
+        "F14"
+      ],
+      "why": "Frequent jobs pile up when a run takes longer than the interval."
+    },
+    "H03": {
+      "title": "override_doctype_class",
+      "fp": [
+        "F46"
+      ],
+      "why": "Only one app's class wins when several override the same DocType; v16 prefers extend_doctype_class."
+    },
+    "H04": {
+      "title": "override_whitelisted_methods",
+      "fp": [
+        "F46"
+      ],
+      "why": "Collisions between apps replace each other's behaviour."
+    },
+    "H05": {
+      "title": "before_request / after_request hooks",
+      "fp": [
+        "F16"
+      ],
+      "why": "Every request pays the hook cost."
+    }
+  },
+  "infra_rules": {
+    "I01": {
+      "title": "Image without a pinned tag or tagged latest",
+      "fp": [
+        "F12",
+        "F29"
+      ],
+      "severity": "medium"
+    },
+    "I02": {
+      "title": "Service without restart policy",
+      "fp": [
+        "F13"
+      ],
+      "severity": "info"
+    },
+    "I03": {
+      "title": "Service without healthcheck",
+      "fp": [
+        "F13"
+      ],
+      "severity": "info"
+    },
+    "I04": {
+      "title": "No memory or CPU limit",
+      "fp": [
+        "F26",
+        "F22"
+      ],
+      "severity": "info"
+    },
+    "I05": {
+      "title": "MariaDB service without file-descriptor settings (open_files_limit, table caches, nofile)",
+      "fp": [
+        "F02"
+      ],
+      "severity": "high"
+    },
+    "I06": {
+      "title": "MariaDB service without tmpdir or binlog expiry settings",
+      "fp": [
+        "F01"
+      ],
+      "severity": "medium"
+    },
+    "I07": {
+      "title": "MariaDB 11.x service without innodb-snapshot-isolation=OFF",
+      "fp": [
+        "F04",
+        "F12"
+      ],
+      "severity": "medium"
+    },
+    "I08": {
+      "title": "Default or weak secret in configuration",
+      "fp": [
+        "F30"
+      ],
+      "severity": "high"
+    },
+    "I09": {
+      "title": "Kubernetes workload without probes",
+      "fp": [
+        "F13"
+      ],
+      "severity": "medium"
+    },
+    "I10": {
+      "title": "Kubernetes workload without resource limits",
+      "fp": [
+        "F26"
+      ],
+      "severity": "medium"
+    },
+    "I11": {
+      "title": "Helm values: persistence disabled or resources empty",
+      "fp": [
+        "F11",
+        "F26"
+      ],
+      "severity": "medium"
+    },
+    "I12": {
+      "title": "my.cnf: key setting missing or risky",
+      "fp": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "severity": "medium"
+    },
+    "I13": {
+      "title": "site_config: protection setting missing",
+      "fp": [
+        "F06",
+        "F14",
+        "F19",
+        "F07"
+      ],
+      "severity": "info"
+    },
+    "I14": {
+      "title": "Redis cache and queue share one instance",
+      "fp": [
+        "F15"
+      ],
+      "severity": "info"
+    },
+    "I15": {
+      "title": "developer_mode enabled",
+      "fp": [
+        "F25"
+      ],
+      "severity": "high"
+    }
+  },
+  "cnf_expect": {
+    "open_files_limit": "set explicitly for sites x tables",
+    "table_open_cache": "sized for table count",
+    "table_definition_cache": "sized for table count",
+    "tmpdir": "dedicated roomy volume",
+    "max_connections": "from the connection budget",
+    "max_allowed_packet": "set consciously",
+    "wait_timeout": "set consciously",
+    "innodb_buffer_pool_size": "sized to RAM",
+    "binlog_expire_logs_seconds": "expiry set (or expire_logs_days)"
+  },
+  "site_config_expect": {
+    "max_queued_jobs": "queue backpressure (default 500)",
+    "rate_limit": "protects public endpoints",
+    "enable_db_statement_timeout": "bounds runaway queries",
+    "max_writes_per_transaction": "transaction size (default 200000)"
+  }
+}
